@@ -1,41 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Theme management
-    const themeToggle = document.getElementById('themeToggle');
-    const html = document.documentElement;
-    
-    // Theme persistence is optional; blocked storage must not disable navigation.
-    let currentTheme = 'dark';
-    try {
-        currentTheme = localStorage.getItem('theme') || 'dark';
-    } catch {
-        // Keep the default when browser storage is unavailable.
-    }
-    
-    function setTheme(theme) {
-        if (theme === 'light') {
-            html.setAttribute('data-theme', 'light');
-            if (themeToggle) themeToggle.textContent = '☀️';
-        } else {
-            html.removeAttribute('data-theme');
-            if (themeToggle) themeToggle.textContent = '🌙';
-        }
-        currentTheme = theme;
-        try {
-            localStorage.setItem('theme', theme);
-        } catch {
-            // Keep theme changes working for this visit without saving them.
-        }
-    }
-    
-    // Initialize theme
-    setTheme(currentTheme);
-    
-    // Theme toggle event
-    if (themeToggle) themeToggle.addEventListener('click', function() {
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        setTheme(newTheme);
-    });
-
     // Keep the mobile menu's visible and announced state in sync.
     const navMenu = document.querySelector('.nav-menu');
     const navToggle = document.querySelector('.nav-toggle');

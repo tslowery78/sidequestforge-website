@@ -2,300 +2,173 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlateTag 66 - The Ultimate License Plate Road Trip Game</title>
-    <meta name="description" content="Turn every road trip into an epic license plate hunting adventure. Discover hidden murals, learn fascinating state facts, and create unforgettable family memories.">
-    <link rel="stylesheet" href="styles.css?v=18">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PlateTag66: the license plate game for road trips</title>
+    <meta name="description" content="Spot license plates from all 50 states and D.C., play Plate Bingo and unlock state murals, facts and stories. Free for iPhone with no ads; Road Trip Pro adds Canada, Mexico and four more road games.">
+    <meta name="theme-color" content="#f4f6f8">
+    <link rel="icon" href="assets/web/logo-mark.webp" type="image/webp">
+    <meta property="og:title" content="PlateTag66: the license plate game for road trips">
+    <meta property="og:image" content="https://sidequestforgestudio.com/assets/web/icon-platetag66.webp">
+    <link rel="preload" href="assets/fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="index.html">
-                        <img src="assets/sidequest_forge_logo-2.png" alt="SideQuest Forge LLC" class="logo">
-                        <span class="logo-text">SideQuest Forge</span>
-                    </a>
-                </div>
+                <a href="index.html" class="nav-logo">
+                    <img src="assets/web/logo-mark.webp" alt="" class="logo" width="38" height="38">
+                    <span class="logo-text">SideQuest Forge</span>
+                </a>
                 <ul class="nav-menu" id="primary-menu">
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="platetag66.html" class="nav-link active">PlateTag 66</a></li>
-                    <li><a href="index.html#team" class="nav-link">About</a></li>
                     <li><a href="index.html#apps" class="nav-link">Apps</a></li>
+                    <li><a href="platetag66.html" class="nav-link active" aria-current="page">PlateTag66</a></li>
+                    <li><a href="index.html#workshop" class="nav-link">Print files &amp; labs</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
                     <li><a href="help.html" class="nav-link">Help</a></li>
-                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
                 </ul>
-                <div class="nav-actions">
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                        🌙
-                    </button>
-                    <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="primary-menu" aria-expanded="false">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
+                <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="primary-menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </nav>
     </header>
 
-    <main>
-        <section class="app-hero">
-            <div class="container">
-                <div class="app-hero-content">
-                    <div class="app-hero-text">
-                        <div class="breadcrumb">
-                            <a href="index.html">Home</a> / <span>PlateTag 66</span>
-                        </div>
-                        <div class="app-hero-header">
-                            <img src="assets/PlateGameIcon-2_noalpha.png" alt="PlateTag 66 Icon" class="app-hero-icon">
-                            <div class="app-hero-title-section">
-                                <h1 class="app-hero-title">PlateTag 66</h1>
-                                <p class="app-hero-subtitle">The Ultimate License Plate Road Trip Game</p>
-                            </div>
-                        </div>
-                        <p class="app-hero-description">
-                            Discover hidden murals, learn fascinating state facts, and create unforgettable 
-                            family memories on every journey. Turn every road trip into an epic license 
-                            plate hunting adventure that brings families together.
-                        </p>
-                        <div class="app-hero-actions">
-                            <a href="https://apps.apple.com/us/app/platetag66-license-plate-game/id6746414142" target="_blank" class="app-store-link">
-                                <img src="assets/app-store-badge.svg" alt="Download on the App Store">
-                            </a>
-                            <p class="status-description">Version 2.4 · Free on the App Store for iPhone, with an optional one-time Road Trip Pro unlock.</p>
+    <main id="main-content" tabindex="-1">
+        <section class="page-hero">
+            <div class="container pt-hero">
+                <div>
+                    <div class="feature-head">
+                        <img src="assets/web/icon-platetag66.webp" alt="" width="88" height="88">
+                        <div>
+                            <h1 style="margin:0">PlateTag66</h1>
+                            <p>The license plate game for road trips</p>
                         </div>
                     </div>
-                    <div class="app-hero-visual">
-                        <div class="app-hero-image">
-                            <img src="assets/collected_plates_sunset.png" alt="PlateTag 66 - Collected Plates at Sunset" class="hero-screenshot">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="features" class="app-features">
-            <div class="container">
-                <h2 class="section-title">Game Features</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🚗</div>
-                        <h3>License Plate Hunting</h3>
-                        <p>Spot and collect plates from all 50 US states + D.C. for free. Road Trip Pro adds Canada and Mexico.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🎨</div>
-                        <h3>Beautiful State Murals</h3>
-                        <p>Unlock stunning artwork and fascinating stories for each state as you discover new places and cultures.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📚</div>
-                        <h3>Educational Content</h3>
-                        <p>Learn interesting facts and trivia about every state, making your journey both fun and educational.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🗺️</div>
-                        <h3>Trip Management</h3>
-                        <p>Track your Home collection and one active Road Trip for free. Road Trip Pro adds unlimited saved trips and custom Trip Goals.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📍</div>
-                        <h3>Where You Saw It</h3>
-                        <p>Optionally tag each plate with where you spotted it, at the precision you choose.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📱</div>
-                        <h3>Offline Ready</h3>
-                        <p>Works perfectly without internet connection, so you can play anywhere your adventures take you.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🏆</div>
-                        <h3>Achievement System</h3>
-                        <p>Unlock rewards and celebrate milestones as you progress through your license plate collection.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">👨‍👩‍👧‍👦</div>
-                        <h3>Family Friendly</h3>
-                        <p>Designed for all ages with haptic feedback and intuitive controls that everyone can enjoy.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="screenshots" class="app-screenshots">
-            <div class="container">
-                <h2 class="section-title">Screenshots</h2>
-                <p class="screenshots-instruction" style="text-align: center; color: var(--text-medium); margin-bottom: 2rem;">Click any image to view full size • Use arrow keys or click arrows to navigate</p>
-                <p class="screenshots-instruction-mobile" style="text-align: center; color: var(--text-medium); margin-bottom: 2rem; display: none;">Tap any image to view full size • Swipe left or right to navigate</p>
-                <div class="screenshots-carousel">
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/sunset_diner.png', 'Sunset diner scene - perfect road trip atmosphere')">
-                        <img src="assets/sunset_diner.png" alt="Sunset Diner Scene" class="screenshot">
-                        <span class="screenshot-caption">Sunset diner scene - perfect road trip atmosphere</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/collected_plates_sunset.png', 'Collected license plates at golden hour')">
-                        <img src="assets/collected_plates_sunset.png" alt="Collected Plates at Sunset" class="screenshot">
-                        <span class="screenshot-caption">Collected license plates at golden hour</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/main_screen.png', 'Main game screen with license plate collection')">
-                        <img src="assets/main_screen.png" alt="PlateTag 66 Main Game Screen" class="screenshot">
-                        <span class="screenshot-caption">Main game screen with license plate collection</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/Texas_Mural.png', 'Beautiful Texas state mural with facts')">
-                        <img src="assets/Texas_Mural.png" alt="Texas State Mural" class="screenshot">
-                        <span class="screenshot-caption">Beautiful Texas state mural with facts</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/Arizona.png', 'Arizona state collection and information')">
-                        <img src="assets/Arizona.png" alt="Arizona State Mural" class="screenshot">
-                        <span class="screenshot-caption">Arizona state collection and information</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/Hawaii.png', 'Hawaii state mural and travel facts')">
-                        <img src="assets/Hawaii.png" alt="Hawaii State Mural" class="screenshot">
-                        <span class="screenshot-caption">Hawaii state mural and travel facts</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/Alaska_Mural.png', 'Alaska state mural and adventure details')">
-                        <img src="assets/Alaska_Mural.png" alt="Alaska State Mural" class="screenshot">
-                        <span class="screenshot-caption">Alaska state mural and adventure details</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/VT_landscape_mural.png', 'Vermont landscape mural with scenic beauty')">
-                        <img src="assets/VT_landscape_mural.png" alt="Vermont State Mural" class="screenshot">
-                        <span class="screenshot-caption">Vermont landscape mural with scenic beauty</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/OK_story_mural.png', 'Oklahoma story mural with rich history')">
-                        <img src="assets/OK_story_mural.png" alt="Oklahoma State Mural" class="screenshot">
-                        <span class="screenshot-caption">Oklahoma story mural with rich history</span>
-                    </button>
-                    <button type="button" class="screenshot-item" aria-haspopup="dialog" aria-controls="imageModal" onclick="openModal('assets/MN_mural.png', 'Minnesota mural showcasing state highlights')">
-                        <img src="assets/MN_mural.png" alt="Minnesota State Mural" class="screenshot">
-                        <span class="screenshot-caption">Minnesota mural showcasing state highlights</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section class="app-pricing">
-            <div class="container">
-                <h2 class="section-title">Free. No Ads.</h2>
-                <div class="pricing-grid single">
-                    <div class="pricing-card featured">
-                        <h3 class="pricing-title">PlateTag 66</h3>
-                        <div class="pricing-price">
-                            <span class="price">$0</span>
-                            <span class="period">for everyone</span>
-                        </div>
-                        <ul class="pricing-features">
-                            <li>✓ All 50 US states + D.C.</li>
-                            <li>✓ Free Plate Bingo</li>
-                            <li>✓ Murals, facts and stories</li>
-                            <li>✓ Home collection and one active Road Trip</li>
-                            <li>✓ No ads, no tracking</li>
-                        </ul>
-                        <p>Optional Road Trip Pro: $2.99 once (US). Unlock Canada and Mexico, unlimited saved trips, custom Trip Goals, four more Road Games, 60+ alternate plates, Collector Stats and iCloud sync. No subscriptions.</p>
-                        <p>Already playing before version 2.4? Road Trip Pro is unlocked at no cost, and your saved plates and trips are kept.</p>
-                        <a href="https://apps.apple.com/us/app/platetag66-license-plate-game/id6746414142" target="_blank" rel="noopener">
-                            <img src="assets/app-store-badge.svg" alt="Download on App Store" class="app-store-badge">
+                    <p class="lede">Passengers spot license plates, fill a bingo card and unlock a painted mural, facts and stories for every state. Free for iPhone, with no ads.</p>
+                    <div class="feature-actions">
+                        <a href="https://apps.apple.com/us/app/platetag66-license-plate-game/id6746414142" target="_blank" rel="noopener" class="app-store-link" aria-label="Download PlateTag66 on the App Store">
+                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
                         </a>
+                        <span class="meta">Version 2.4 for iPhone, iOS 17 or later</span>
                     </div>
+                </div>
+                <div class="pt-hero-art"><img src="assets/web/pt-collected.webp" alt="PlateTag66 showing a collection of license plates" width="520" height="1125"></div>
+            </div>
+        </section>
+
+        <section class="section" id="plans">
+            <div class="container">
+                <div class="section-intro">
+                    <h2>Free to play, with one optional upgrade</h2>
+                    <p>The whole U.S. game is free. Road Trip Pro is a one-time purchase for families who want more games, more countries and more trips.</p>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="compare">
+                        <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Road Trip Pro</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">All 50 U.S. states and D.C.</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Plate Bingo</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">State murals, facts and stories</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Saved trips</th><td>Your home collection and one road trip</td><td class="yes">Unlimited, with trip goals</td></tr>
+                            <tr><th scope="row">Route 66 Journal, The Hawaii Hunt, Plate Streaks and Roadside Stop</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Canada (13 provinces and territories) and Mexico (32 states)</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">60+ alternate and specialty plate designs</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Collector stats, share cards and bonus app icons</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">iCloud sync across iPhone and iPad</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Ads</th><td>None</td><td>None</td></tr>
+                            <tr><th scope="row">Price</th><td>Free</td><td>One-time purchase, $2.99 in the U.S.; Family Sharing included.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="meta" style="margin-top:1rem">Played before version 2.4? Road Trip Pro is already unlocked for you.</p>
+            </div>
+        </section>
+
+        <section class="section" id="screens">
+            <div class="container">
+                <div class="section-intro">
+                    <h2>A look inside</h2>
+                    <p>Scroll sideways to see more.</p>
+                </div>
+                <div class="gallery" tabindex="0" aria-label="PlateTag66 screenshots">
+                    <figure>
+                        <img src="assets/web/pt-home.webp" alt="The plate list: tap a plate when you spot it" width="520" height="1125" loading="lazy">
+                        <figcaption>The plate list: tap a plate when you spot it</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/pt-collected.webp" alt="Your collection fills in as the trip goes on" width="520" height="1125" loading="lazy">
+                        <figcaption>Your collection fills in as the trip goes on</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/mural-texas.webp" alt="Every state has its own painted mural" width="640" height="960" loading="lazy">
+                        <figcaption>Every state has its own painted mural</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/pt-arizona.webp" alt="Detailed plate artwork for every state" width="900" height="491" loading="lazy">
+                        <figcaption>Detailed plate artwork for every state</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/mural-alaska.webp" alt="Alaska’s mural, unlocked by a rare sighting" width="640" height="960" loading="lazy">
+                        <figcaption>Alaska’s mural, unlocked by a rare sighting</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/pt-minnesota.webp" alt="Minnesota’s mural and highlights" width="520" height="1125" loading="lazy">
+                        <figcaption>Minnesota’s mural and highlights</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/pt-oklahoma.webp" alt="Oklahoma’s story mural" width="520" height="1125" loading="lazy">
+                        <figcaption>Oklahoma’s story mural</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/mural-vermont.webp" alt="Vermont, in landscape" width="1000" height="462" loading="lazy">
+                        <figcaption>Vermont, in landscape</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/web/pt-diner.webp" alt="A road trip classic: the diner stop" width="560" height="841" loading="lazy">
+                        <figcaption>A road trip classic: the diner stop</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <section class="app-development">
+        <section class="section" id="faq">
             <div class="container">
-                <h2 class="section-title">Available Now</h2>
-                <div class="development-content">
-                    <div class="status-card">
-                        <div class="status-icon">📱</div>
-                        <h3>Download on the App Store</h3>
-                        <p>PlateTag 66 is live for iPhone, ready for your next road trip, errand run, or family challenge. Passengers play; drivers keep their attention on driving.</p>
-                    </div>
-                    
-                    <div class="status-card">
-                        <div class="status-icon">🛣️</div>
-                        <h3>Built for the Road</h3>
-                        <p>Track plates from all 50 US states + D.C. and play Plate Bingo for free. Road Trip Pro adds four more Road Games and unlimited saved trips.</p>
-                    </div>
-                    
-                    <div class="status-card">
-                        <div class="status-icon">🎯</div>
-                        <h3>Still Improving</h3>
-                        <p>We keep refining PlateTag 66 with better performance, clearer privacy choices, and features shaped by real family road trips.</p>
-                    </div>
+                <div class="section-intro"><h2>Questions</h2></div>
+                <div class="legal-content">
+                    <details class="faq-item">
+                        <summary>What devices does it run on?</summary>
+                        <div class="faq-answer"><p>iPhone, with iOS 17 or later. Road Trip Pro’s iCloud sync keeps your collection in step across your iPhone and iPad.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does it work without a signal?</summary>
+                        <div class="faq-answer"><p>Yes. Spotting, bingo, murals and stories all work offline, so it keeps going through the empty stretches.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Who is it for?</summary>
+                        <div class="faq-answer"><p>Passengers of any age. The App Store rating is 13+. Drivers should keep their attention on the road.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does it use my location?</summary>
+                        <div class="faq-answer"><p>Only if you allow it. The app can add a location to each plate you log, at the precision you choose in Settings: precise, approximate, city only or off. Locations stay on your device, and in your own iCloud if you use iCloud sync. We never receive them.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>I played before version 2.4. Do I have to pay now?</summary>
+                        <div class="faq-answer"><p>No. If you first downloaded PlateTag66 before version 2.4, Road Trip Pro is unlocked for you at no cost, so you keep Canada, Mexico, your trips and iCloud sync. Earlier Remove Ads or Supporter purchases show as Supporter status.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I restore Road Trip Pro on a new phone?</summary>
+                        <div class="faq-answer"><p>Open the menu, tap Road Trip Pro, then Restore. Family Sharing members get it too.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Does PlateTag66 collect data?</summary>
+                        <div class="faq-answer"><p>It has no ads, accounts or tracking. Starting with version 2.4 it sends anonymous usage events that we keep only as daily totals. The <a href="privacy.html#platetag66">privacy policy</a> lists exactly what is sent.</p></div>
+                    </details>
                 </div>
-                
-                <div class="beta-signup">
-                    <h3>Stay Updated</h3>
-                    <p>Get occasional news about PlateTag 66 updates and future SideQuest Forge apps.</p>
-                    <form action="https://formspree.io/f/xeokgypd" method="POST" class="newsletter-form" id="beta-form">
-                        <input type="email" name="email" placeholder="Enter your email for updates" class="email-input" required>
-                        <input type="hidden" name="form-type" value="app-updates">
-                        <button type="submit" class="btn btn-primary">Keep Me Posted</button>
-                        <p class="form-status" style="display: none;"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <section class="app-faq">
-            <div class="container">
-                <h2 class="section-title">Frequently Asked Questions</h2>
-                <div class="faq-grid">
-                    <div class="faq-item">
-                        <h3 class="faq-question">What devices are supported?</h3>
-                        <p class="faq-answer">PlateTag 66 is designed for iPhone and requires iOS 17.0 or later.</p>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <h3 class="faq-question">Does it work offline?</h3>
-                        <p class="faq-answer">Yes! PlateTag 66 works perfectly without an internet connection, so you can play anywhere your adventures take you.</p>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <h3 class="faq-question">What is the App Store age rating?</h3>
-                        <p class="faq-answer">The US App Store lists PlateTag 66 as 13+. Passengers spot and log plates; drivers should keep their attention on the road.</p>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <h3 class="faq-question">Does it use my location?</h3>
-                        <p class="faq-answer">Only if you allow it. The app adds a location to each plate you log, at the precision you pick in Settings (precise, approximate, city only, or off). Locations stay on your device and in your own iCloud.</p>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <h3 class="faq-question">Can I use it for multiple trips?</h3>
-                        <p class="faq-answer">Free play includes your Home collection and one active Road Trip. The optional one-time Road Trip Pro unlock adds unlimited saved trips and custom Trip Goals. Players who used the app before version 2.4 receive Pro at no cost.</p>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <h3 class="faq-question">Does it have ads?</h3>
-                        <p class="faq-answer">No. PlateTag 66 has no ads and no tracking, for everyone.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="app-launch-cta">
-            <div class="container">
-                <div class="launch-cta-content">
-                    <h2 class="section-title">Ready for Your Next Drive?</h2>
-                    <p class="launch-description">
-                        PlateTag 66 is available now. Join our mailing list for update notes, new feature announcements, 
-                        and future SideQuest Forge releases.
-                    </p>
-                    <div class="launch-actions">
-                        <form action="https://formspree.io/f/xeokgypd" method="POST" class="newsletter-form large" id="launch-form">
-                            <input type="email" name="email" placeholder="Enter your email for app updates" class="email-input" required>
-                            <input type="hidden" name="form-type" value="app-updates">
-                            <button type="submit" class="btn btn-primary">Get Updates</button>
-                            <p class="form-status" style="display: none;"></p>
-                        </form>
-                    </div>
-                    <div class="launch-info">
-                        <p>🎯 Status: Available now</p>
-                        <p>📱 Platform: iOS (iPhone)</p>
-                        <p>💰 Free, no ads</p>
-                    </div>
-                </div>
+                <p style="margin-top:1.5rem">Something else? See the <a href="help.html">Help Center</a> or write to <a href="mailto:support@sidequestforgestudio.com">support@sidequestforgestudio.com</a>.</p>
             </div>
         </section>
     </main>
@@ -303,335 +176,18 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="index.html">
-                        <video src="assets/sidequest_forge.mp4" alt="SideQuest Forge LLC" class="logo" autoplay muted loop playsinline></video>
-                        <span class="logo-text">SideQuest Forge</span>
-                    </a>
-                </div>
-                <div class="footer-links">
-                    <a href="platetag66.html">PlateTag 66</a>
-                    <a href="index.html#team">About</a>
-                    <a href="index.html#apps">Apps</a>
+                <a href="index.html" class="footer-brand"><img src="assets/web/logo-mark.webp" alt="" width="32" height="32">SideQuest Forge</a>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href="platetag66.html">PlateTag66</a>
                     <a href="help.html">Help</a>
-                    <a href="index.html#contact">Contact</a>
                     <a href="privacy.html">Privacy</a>
                     <a href="terms.html">Terms</a>
-                </div>
-            </div>
-            <div class="footer-newsletter">
-                <div class="newsletter-section">
-                    <h4>Stay Updated on New Adventures</h4>
-                    <p>Get notified about app updates and new releases</p>
-                    <form action="https://formspree.io/f/xzzgrnko" method="POST" class="newsletter-form" id="footer-newsletter-form">
-                        <input type="email" name="email" placeholder="Enter your email address" class="email-input" required>
-                        <input type="hidden" name="form-type" value="general-newsletter">
-                        <button type="submit" class="btn btn-primary">Subscribe</button>
-                        <p class="form-status" style="display: none;"></p>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 SideQuest Forge LLC. All rights reserved.</p>
+                    <a href="mailto:hello@sidequestforgestudio.com">hello@sidequestforgestudio.com</a>
+                </nav>
+                <p class="footer-copy">© 2026 SideQuest Forge LLC, Houston, Texas.</p>
             </div>
         </div>
     </footer>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="image-modal" role="dialog" aria-modal="true" aria-label="PlateTag 66 screenshots" aria-describedby="modalCaption">
-        <div class="modal-content">
-            <button type="button" class="modal-close" aria-label="Close screenshot viewer" onclick="closeModal()">&times;</button>
-            <button type="button" aria-label="Previous screenshot" class="modal-nav modal-prev" onclick="prevImage()">‹</button>
-            <button type="button" aria-label="Next screenshot" class="modal-nav modal-next" onclick="nextImage()">›</button>
-            <img id="modalImage" class="modal-image" src="" alt="">
-            <div id="modalCaption" class="modal-caption"></div>
-            <div id="imageCounter" class="image-counter" role="status" aria-live="polite" aria-atomic="true"></div>
-        </div>
-    </div>
-
-    <script src="theme.js?v=9"></script>
-    <script>
-        // Modal state variables
-        let currentImageIndex = 0;
-        let scrollPosition = 0;
-        let galleryTrigger = null;
-        let galleryBackground = [];
-        const images = [
-            { src: 'assets/sunset_diner.png', caption: 'Sunset diner scene - perfect road trip atmosphere' },
-            { src: 'assets/collected_plates_sunset.png', caption: 'Collected license plates at golden hour' },
-            { src: 'assets/main_screen.png', caption: 'Main game screen with license plate collection' },
-            { src: 'assets/Texas_Mural.png', caption: 'Beautiful Texas state mural with facts' },
-            { src: 'assets/Arizona.png', caption: 'Arizona state collection and information' },
-            { src: 'assets/Hawaii.png', caption: 'Hawaii state mural and travel facts' },
-            { src: 'assets/Alaska_Mural.png', caption: 'Alaska state mural and adventure details' },
-            { src: 'assets/VT_landscape_mural.png', caption: 'Vermont landscape mural with scenic beauty' },
-            { src: 'assets/OK_story_mural.png', caption: 'Oklahoma story mural with rich history' },
-            { src: 'assets/MN_mural.png', caption: 'Minnesota mural showcasing state highlights' }
-        ];
-
-        // Image modal functionality
-        function openModal(imageSrc, caption) {
-            console.log('Opening modal with:', imageSrc, caption);
-            const modal = document.getElementById('imageModal');
-            const modalImage = document.getElementById('modalImage');
-            const modalCaption = document.getElementById('modalCaption');
-            
-            if (!modal || !modalImage || !modalCaption) {
-                console.error('Modal elements not found');
-                return;
-            }
-            
-            // Keep focus and assistive technology inside the open viewer.
-            galleryTrigger = document.activeElement;
-            galleryBackground = Array.from(document.body.children)
-                .filter(element => element !== modal && element.tagName !== 'SCRIPT')
-                .map(element => ({ element, inert: element.inert }));
-            galleryBackground.forEach(({ element }) => { element.inert = true; });
-
-            // Store current scroll position
-            scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-            
-            // Find the current image index
-            currentImageIndex = images.findIndex(img => img.src === imageSrc);
-            if (currentImageIndex === -1) currentImageIndex = 0;
-            
-            // Set image source and caption
-            updateModalImage();
-            
-            // Show modal with animation
-            modal.classList.add('active');
-            modal.querySelector('.modal-close').focus({ preventScroll: true });
-            
-            // Prevent body scrolling when modal is open
-            document.body.style.overflow = 'hidden';
-            document.body.style.position = 'fixed';
-            document.body.style.top = `-${scrollPosition}px`;
-            document.body.style.width = '100%';
-            
-            console.log('Modal should now be visible');
-        }
-
-        function closeModal() {
-            console.log('Closing modal');
-            const modal = document.getElementById('imageModal');
-            if (!modal || !modal.classList.contains('active')) return;
-            
-            // Hide modal with animation
-            modal.classList.remove('active');
-            galleryBackground.forEach(({ element, inert }) => { element.inert = inert; });
-            galleryBackground = [];
-            
-            // Restore body scrolling and position
-            document.body.style.overflow = '';
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.width = '';
-            
-            // Restore scroll position
-            window.scrollTo({ top: scrollPosition, behavior: 'instant' });
-            if (galleryTrigger) galleryTrigger.focus({ preventScroll: true });
-        }
-
-        function updateModalImage() {
-            const modalImage = document.getElementById('modalImage');
-            const modalCaption = document.getElementById('modalCaption');
-            const imageCounter = document.getElementById('imageCounter');
-            
-            if (modalImage && modalCaption) {
-                modalImage.src = images[currentImageIndex].src;
-                modalImage.alt = images[currentImageIndex].caption;
-                modalCaption.textContent = images[currentImageIndex].caption;
-                
-                if (imageCounter) {
-                    imageCounter.textContent = `${currentImageIndex + 1} / ${images.length}`;
-                }
-            }
-        }
-
-        function nextImage() {
-            currentImageIndex = (currentImageIndex + 1) % images.length;
-            updateModalImage();
-        }
-
-        function prevImage() {
-            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-            updateModalImage();
-        }
-
-        // Close modal when clicking outside the image
-        document.getElementById('imageModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-
-        // Close modal when touching outside the image (mobile)
-        document.getElementById('imageModal').addEventListener('touchend', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-
-        // Handle viewer keys only while open; wrap Tab between its controls.
-        document.addEventListener('keydown', function(e) {
-            const modal = document.getElementById('imageModal');
-            if (!modal.classList.contains('active')) return;
-            if (e.key === 'Tab') {
-                const controls = modal.querySelectorAll('button');
-                const first = controls[0];
-                const last = controls[controls.length - 1];
-                if (e.shiftKey && document.activeElement === first) {
-                    e.preventDefault();
-                    last.focus();
-                } else if (!e.shiftKey && document.activeElement === last) {
-                    e.preventDefault();
-                    first.focus();
-                }
-            } else if (e.key === 'Escape') {
-                e.preventDefault();
-                closeModal();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevImage();
-            } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                nextImage();
-            }
-        });
-
-        // Add touch event listeners to screenshot items for better mobile support
-        document.addEventListener('DOMContentLoaded', function() {
-            const screenshotItems = document.querySelectorAll('.screenshot-item');
-            screenshotItems.forEach(function(item) {
-                let touchStartY = 0;
-                let touchStartX = 0;
-                let touchStartTime = 0;
-                let hasMoved = false;
-                
-                // Track touch start
-                item.addEventListener('touchstart', function(e) {
-                    touchStartY = e.touches[0].clientY;
-                    touchStartX = e.touches[0].clientX;
-                    touchStartTime = Date.now();
-                    hasMoved = false;
-                }, { passive: true });
-                
-                // Track touch movement
-                item.addEventListener('touchmove', function(e) {
-                    const touchY = e.touches[0].clientY;
-                    const touchX = e.touches[0].clientX;
-                    const deltaY = Math.abs(touchY - touchStartY);
-                    const deltaX = Math.abs(touchX - touchStartX);
-                    
-                    // If user moved more than 10px in any direction, consider it scrolling
-                    if (deltaY > 10 || deltaX > 10) {
-                        hasMoved = true;
-                    }
-                }, { passive: true });
-                
-                // Handle touch end
-                item.addEventListener('touchend', function(e) {
-                    const touchDuration = Date.now() - touchStartTime;
-                    
-                    // Only open modal if:
-                    // 1. User didn't move much (not scrolling)
-                    // 2. Touch was quick (less than 500ms) - like a tap
-                    if (!hasMoved && touchDuration < 500) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        
-                        // Get the onclick attribute and extract the parameters
-                        const onclick = this.getAttribute('onclick');
-                        if (onclick) {
-                            // Parse the openModal call
-                            const match = onclick.match(/openModal\('([^']+)',\s*'([^']+)'\)/);
-                            if (match) {
-                                const imageSrc = match[1];
-                                const caption = match[2];
-                                openModal(imageSrc, caption);
-                            }
-                        }
-                    }
-                }, { passive: false });
-                
-                // Desktop click event (unchanged)
-                item.addEventListener('click', function(e) {
-                    // Only handle click if it's not a touch device or if touch events aren't supported
-                    if (!('ontouchstart' in window)) {
-                        // Let the onclick attribute handle this for desktop
-                    }
-                });
-            });
-        });
-
-        // Touch/swipe support for modal
-        let touchStartX = 0;
-        let touchEndX = 0;
-
-        document.getElementById('imageModal').addEventListener('touchstart', function(e) {
-            touchStartX = e.changedTouches[0].screenX;
-        });
-
-        document.getElementById('imageModal').addEventListener('touchend', function(e) {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        });
-
-        function handleSwipe() {
-            const swipeThreshold = 50;
-            const swipeDistance = touchEndX - touchStartX;
-            
-            if (Math.abs(swipeDistance) > swipeThreshold) {
-                if (swipeDistance > 0) {
-                    // Swipe right - go to previous image
-                    prevImage();
-                } else {
-                    // Swipe left - go to next image
-                    nextImage();
-                }
-            }
-        }
-
-        // Form handling
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const form = e.target;
-                const status = form.querySelector('.form-status');
-                const submitButton = form.querySelector('button[type="submit"]');
-                const originalButtonText = submitButton.textContent;
-                
-                try {
-                    submitButton.textContent = 'Sending...';
-                    submitButton.disabled = true;
-                    
-                    const response = await fetch(form.action, {
-                        method: 'POST',
-                        body: new FormData(form),
-                        headers: {
-                            'Accept': 'application/json'
-                        }
-                    });
-                    
-                    const data = await response.json();
-                    
-                    if (response.ok) {
-                        status.textContent = 'Thanks for subscribing!';
-                        status.style.color = 'var(--success-color)';
-                        form.reset();
-                    } else {
-                        throw new Error(data.error || 'Something went wrong. Please try again.');
-                    }
-                } catch (error) {
-                    status.textContent = error.message;
-                    status.style.color = 'var(--error-color)';
-                } finally {
-                    status.style.display = 'block';
-                    submitButton.textContent = originalButtonText;
-                    submitButton.disabled = false;
-                }
-            });
-        });
-    </script>
+    <script src="theme.js?v=10"></script>
 </body>
-</html> 
+</html>

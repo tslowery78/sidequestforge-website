@@ -5,37 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Help & Support - SideQuest Forge LLC</title>
     <meta name="description" content="Get help with PlateTag 66 and other SideQuest Forge apps. Find answers to common questions, contact support, and access helpful resources.">
-    <link rel="stylesheet" href="styles.css?v=4">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-</head>
+    <link rel="preload" href="assets/fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <link rel="icon" href="assets/web/logo-mark.webp" type="image/webp">
+    </head>
 <body>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="nav-container">
-                <div class="nav-logo">
-                    <a href="index.html">
-                        <img src="assets/sidequest_forge_logo-2.png" alt="SideQuest Forge LLC" class="logo">
-                        <span class="logo-text">SideQuest Forge</span>
-                    </a>
-                </div>
+                <a href="index.html" class="nav-logo">
+                    <img src="assets/web/logo-mark.webp" alt="" class="logo" width="38" height="38">
+                    <span class="logo-text">SideQuest Forge</span>
+                </a>
                 <ul class="nav-menu" id="primary-menu">
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="platetag66.html" class="nav-link">PlateTag 66</a></li>
-                    <li><a href="index.html#team" class="nav-link">About</a></li>
                     <li><a href="index.html#apps" class="nav-link">Apps</a></li>
-                    <li><a href="help.html" class="nav-link active">Help</a></li>
-                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li><a href="platetag66.html" class="nav-link">PlateTag66</a></li>
+                    <li><a href="index.html#workshop" class="nav-link">Print files &amp; labs</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="help.html" class="nav-link active" aria-current="page">Help</a></li>
                 </ul>
-                <div class="nav-actions">
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                        🌙
-                    </button>
-                    <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="primary-menu" aria-expanded="false">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
+                <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="primary-menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </nav>
     </header>
@@ -58,7 +51,7 @@
             <div class="container">
                 <div class="help-grid">
                     <div class="help-section">
-                        <h2>🚀 Quick Start</h2>
+                        <h2>Quick Start</h2>
                         <div class="help-cards">
                             <div class="help-card">
                                 <h3>Getting Started with PlateTag 66</h3>
@@ -68,13 +61,13 @@
                             <div class="help-card">
                                 <h3>App Features Guide</h3>
                                 <p>Discover all the features including murals, trip tracking, plate locations, and offline play.</p>
-                                <a href="platetag66.html#features" class="btn btn-outline">View Features</a>
+                                <a href="platetag66.html#plans" class="btn btn-outline">View Features</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="help-section">
-                        <h2>❓ Frequently Asked Questions</h2>
+                        <h2>Frequently Asked Questions</h2>
                         <div class="faq-grid">
                             <div class="faq-item">
                                 <h3 class="faq-question">What devices are supported?</h3>
@@ -98,12 +91,12 @@
                             
                             <div class="faq-item">
                                 <h3 class="faq-question">Can I use it for multiple trips?</h3>
-                                <p class="faq-answer">Free play includes your Home collection and one active Road Trip. The optional one-time Road Trip Pro unlock adds unlimited saved trips and custom Trip Goals. Players who used the app before version 2.4 receive Pro at no cost.</p>
+                                <p class="faq-answer">Yes. The free game includes your home collection and one road trip. Road Trip Pro, a one-time purchase, adds unlimited trips and trip goals. If you played before version 2.4, Road Trip Pro is already unlocked for you.</p>
                             </div>
                             
                             <div class="faq-item">
                                 <h3 class="faq-question">Does PlateTag 66 have ads?</h3>
-                                <p class="faq-answer">No. Since version 2.1, PlateTag 66 has no ads for anyone.</p>
+                                <p class="faq-answer">No. PlateTag 66 has no ads for anyone.</p>
                             </div>
 
                             <div class="faq-item">
@@ -114,7 +107,7 @@
                     </div>
 
                     <div class="help-section">
-                        <h2>📧 Contact Support</h2>
+                        <h2>Contact Support</h2>
                         <div class="contact-grid">
                             <div class="contact-card">
                                 <div class="contact-icon">🛠️</div>
@@ -140,7 +133,7 @@
                     </div>
 
                     <div class="help-section">
-                        <h2>📚 Additional Resources</h2>
+                        <h2>Additional Resources</h2>
                         <div class="resources-grid">
                             <div class="resource-card">
                                 <h3>Privacy Policy</h3>
@@ -157,13 +150,13 @@
                             <div class="resource-card">
                                 <h3>App Screenshots</h3>
                                 <p>See PlateTag 66 in action with our gallery</p>
-                                <a href="platetag66.html#screenshots" class="btn btn-outline">View Screenshots</a>
+                                <a href="platetag66.html#screens" class="btn btn-outline">View Screenshots</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="help-section">
-                        <h2>🚨 Report Issues</h2>
+                        <h2>Report Issues</h2>
                         <div class="issue-reporting">
                             <p>Found a bug or have a suggestion? We'd love to hear from you!</p>
                             <div class="issue-types">
@@ -193,36 +186,15 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-logo">
-                    <a href="index.html">
-                        <video src="assets/sidequest_forge.mp4" alt="SideQuest Forge LLC" class="logo" autoplay muted loop playsinline></video>
-                        <span class="logo-text">SideQuest Forge</span>
-                    </a>
-                </div>
-                <div class="footer-links">
-                    <a href="platetag66.html">PlateTag 66</a>
-                    <a href="index.html#team">About</a>
-                    <a href="index.html#apps">Apps</a>
+                <a href="index.html" class="footer-brand"><img src="assets/web/logo-mark.webp" alt="" width="32" height="32">SideQuest Forge</a>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href="platetag66.html">PlateTag66</a>
                     <a href="help.html">Help</a>
-                    <a href="index.html#contact">Contact</a>
                     <a href="privacy.html">Privacy</a>
                     <a href="terms.html">Terms</a>
-                </div>
-            </div>
-            <div class="footer-newsletter">
-                <div class="newsletter-section">
-                    <h4>Stay Updated on New Adventures</h4>
-                    <p>Get notified about app updates and new releases</p>
-                    <form action="https://formspree.io/f/xzzgrnko" method="POST" class="newsletter-form" id="footer-newsletter-form">
-                        <input type="email" name="email" placeholder="Enter your email address" class="email-input" required>
-                        <input type="hidden" name="form-type" value="general-newsletter">
-                        <button type="submit" class="btn btn-primary">Subscribe</button>
-                        <p class="form-status" style="display: none;"></p>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 SideQuest Forge LLC. All rights reserved.</p>
+                    <a href="mailto:hello@sidequestforgestudio.com">hello@sidequestforgestudio.com</a>
+                </nav>
+                <p class="footer-copy">© 2026 SideQuest Forge LLC, Houston, Texas.</p>
             </div>
         </div>
     </footer>
