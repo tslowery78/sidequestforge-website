@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>SideQuest Forge: games and apps for families</title>
     <meta name="description" content="SideQuest Forge is a family studio in Houston, Texas. PlateTag66, Color Dots, Stick Clash, Lumberjack Jack and PipPoint on the App Store, plus 3D print files and free engineering labs.">
-    <meta name="theme-color" content="#f4f6f8">
+    <meta name="theme-color" content="#fff8e9">
     <link rel="icon" href="assets/web/logo-mark.webp" type="image/webp">
     <meta property="og:title" content="SideQuest Forge">
     <meta property="og:description" content="Games and apps made for our family, shared with yours.">
     <meta property="og:image" content="https://sidequestforgestudio.com/assets/web/logo-mark.webp">
     <link rel="preload" href="assets/fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=21">
+    <link rel="preload" href="assets/web/drive.webp" as="image" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -22,144 +23,125 @@
                     <img src="assets/web/logo-mark.webp" alt="" class="logo" width="38" height="38">
                     <span class="logo-text">SideQuest Forge</span>
                 </a>
-                <ul class="nav-menu" id="primary-menu">
-                    <li><a href="#apps" class="nav-link">Apps</a></li>
-                    <li><a href="platetag66.html" class="nav-link">PlateTag66</a></li>
-                    <li><a href="#workshop" class="nav-link">Print files &amp; labs</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="help.html" class="nav-link">Help</a></li>
-                </ul>
                 <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="primary-menu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
+                <ul class="nav-menu" id="primary-menu">
+                    <li><a href="#apps" class="nav-link">Apps</a></li>
+                    <li><a href="platetag66.html" class="nav-link">PlateTag66</a></li>
+                    <li><a href="#workshop" class="nav-link">Workshop</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="help.html" class="nav-link">Help</a></li>
+                </ul>
             </div>
         </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
         <section class="hero">
-            <div class="container hero-grid">
-                <div>
-                    <h1 class="hero-title">Games and apps made for our family, shared with yours.</h1>
-                    <p class="hero-lede">SideQuest Forge is a family studio in Houston, Texas: two parents, two daughters and one robot named Midas. Every app is free to start, with no ads.</p>
-                    <div class="hero-cta">
-                        <a href="#apps" class="btn btn-primary">See the apps</a>
-                        <a href="help.html" class="btn btn-outline">Get help</a>
-                    </div>
-                </div>
-                <div class="homescreen">
-                    <ul class="homescreen-grid" aria-label="Our apps">
-                            <li><a href="#platetag66"><img src="assets/web/icon-platetag66.webp" alt="" width="104" height="104">PlateTag66</a></li>
-                            <li><a href="#colordots"><img src="assets/web/icon-colordots.webp" alt="" width="104" height="104">Color Dots</a></li>
-                            <li><a href="#stickclash"><img src="assets/web/icon-stickclash.webp" alt="" width="104" height="104">Stick Clash</a></li>
-                            <li><a href="#lumberjackjack"><img src="assets/web/icon-lumberjackjack.webp" alt="" width="104" height="104">Lumberjack Jack</a></li>
-                            <li><a href="#pippoint"><img src="assets/web/icon-pippoint.webp" alt="" width="104" height="104">PipPoint</a></li>
-                    </ul>
-                    <p class="homescreen-note">Five apps on the App Store, made in Texas.</p>
-                </div>
+            <div class="container">
+                <h1 class="hero-title">Family time, <span>well played.</span></h1>
+                <p class="hero-lede">Games and apps for road trips and rainy days, made by our family in Houston, Texas.</p>
+                <a href="#apps" class="btn btn-primary">
+                    Explore our apps
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v17m-7-7 7 7 7-7"/>
+                    </svg>
+                </a>
             </div>
         </section>
 
         <section id="apps" class="section">
             <div class="container">
-                <div class="section-intro">
+                <div class="shelf-heading">
                     <h2>Our apps</h2>
-                    <p>All free to download. Optional one-time unlocks, no subscriptions and no ads.</p>
+                    <p>Free to start. No ads or subscriptions.</p>
                 </div>
+                <ul class="app-shelf" aria-label="Jump to an app">
+                    <li><a href="#platetag66"><img src="assets/web/icon-platetag66.webp" alt="" width="120" height="120">PlateTag66</a></li>
+                    <li><a href="#colordots"><img src="assets/web/icon-colordots.webp" alt="" width="120" height="120">Color Dots</a></li>
+                    <li><a href="#stickclash"><img src="assets/web/icon-stickclash.webp" alt="" width="120" height="120">Stick Clash</a></li>
+                    <li><a href="#lumberjackjack"><img src="assets/web/icon-lumberjackjack.webp" alt="" width="120" height="120"><span>Lumberjack Jack</span></a></li>
+                    <li><a href="#pippoint"><img src="assets/web/icon-pippoint.webp" alt="" width="120" height="120">PipPoint</a></li>
+                </ul>
 
                 <article class="feature" id="platetag66">
-                    <div>
-                        <div class="feature-head">
-                            <img src="assets/web/icon-platetag66.webp" alt="" width="72" height="72">
-                            <div>
-                                <h3>PlateTag66</h3>
-                                <p>The license plate game for road trips</p>
-                            </div>
-                        </div>
-                        <p>Passengers spot plates, fill a bingo card and unlock state murals, facts and stories. Drivers keep their eyes on the road.</p>
-                        <div class="plan">
-                            <div>
-                                <h4>Free, no ads</h4>
-                                <ul>
-                                    <li>All 50 states and D.C.</li>
-                                    <li>Plate Bingo</li>
-                                    <li>Murals, facts and stories</li>
-                                    <li>Your home collection and a road trip</li>
-                                </ul>
-                            </div>
-                            <div class="pro">
-                                <h4>Road Trip Pro, one time</h4>
-                                <ul>
-                                    <li>Four more road games</li>
-                                    <li>Canada and Mexico</li>
-                                    <li>Unlimited trips and trip goals</li>
-                                    <li>Alternate plates and iCloud sync</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <p class="meta">Played before version 2.4? Road Trip Pro is already unlocked for you.</p>
+                    <div class="feature-copy">
+                        <h3>PlateTag66</h3>
+                        <p class="tagline">The license plate game for road trips</p>
+                        <p>Can you spot all 50 states and D.C.? Passengers play Plate Bingo and uncover a painted mural, facts and stories for each state. Drivers keep their eyes on the road.</p>
+                        <p>Play free on iPhone, even offline. Road Trip Pro adds Canada, Mexico, four more games and unlimited trips for a one-time $2.99 in the U.S.</p>
                         <div class="feature-actions">
                             <a href="https://apps.apple.com/us/app/platetag66-license-plate-game/id6746414142" target="_blank" rel="noopener" class="app-store-link" aria-label="Download PlateTag66 on the App Store">
-                                <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="144" height="48">
+                                <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="135" height="40">
                             </a>
-                            <a href="platetag66.html" class="btn btn-outline">PlateTag66 details</a>
+                            <a href="platetag66.html" class="btn btn-outline">Game details</a>
                         </div>
+                        <p class="meta">Played before version 2.4? Road Trip Pro is already unlocked for you.</p>
                     </div>
-                    <div class="feature-art" aria-hidden="true">
-                        <img class="art-mural" src="assets/web/mural-texas.webp" alt="" width="640" height="960" loading="lazy">
-                        <img class="art-phone" src="assets/web/pt-home.webp" alt="" width="520" height="1125" loading="lazy">
+                    <div class="feature-art">
+                        <img class="art-mural" src="assets/web/mural-texas.webp" alt="The Texas mural with a longhorn among bluebonnets" width="640" height="960" loading="lazy">
+                        <img class="art-phone" src="assets/web/pt-home.webp" alt="PlateTag66’s list of plates to spot" width="520" height="1125" loading="lazy">
                     </div>
                 </article>
 
                 <ul class="app-list">
                     <li class="app-row" id="colordots">
-                        <img src="assets/web/icon-colordots.webp" alt="" width="88" height="88" loading="lazy">
-                        <div>
+                        <img src="assets/web/icon-colordots.webp" alt="" width="104" height="104" loading="lazy">
+                        <div class="app-name">
                             <h3>Color Dots</h3>
                             <p class="tagline">Color by number for kids</p>
-                            <p class="desc">Color 37 story pages across three chapters, grow a garden with Sparkle Seeds, and climb the free Storm Peak challenge. Try Mystery Rush for daily mysteries and replayable coloring challenges. Coloring works offline.</p>
-                            <p class="meta">iPhone and iPad. 14 pages free; a one-time $0.99 unlock opens the other 23.</p>
+                        </div>
+                        <div class="app-copy">
+                            <p>Color 37 story pages across three chapters, grow a garden with Sparkle Seeds or climb Storm Peak. Mystery Rush brings daily mysteries and replayable challenges. Coloring works offline.</p>
+                            <p class="meta">14 pages and Storm Peak are free. Unlock the other 23 pages for $0.99. iPhone and iPad.</p>
                         </div>
                         <a href="https://apps.apple.com/us/app/color-dots-sidequest-forge/id6820308157" target="_blank" rel="noopener" class="app-store-link" aria-label="Download Color Dots on the App Store">
-                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy">
+                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="135" height="40" loading="lazy">
                         </a>
                     </li>
                     <li class="app-row" id="stickclash">
-                        <img src="assets/web/icon-stickclash.webp" alt="" width="88" height="88" loading="lazy">
-                        <div>
+                        <img src="assets/web/icon-stickclash.webp" alt="" width="104" height="104" loading="lazy">
+                        <div class="app-name">
                             <h3>Stick Clash</h3>
                             <p class="tagline">A sketchbook fighting game</p>
-                            <p class="desc">Punch, kick and block through doodled story pages, or play Quick Fight with two players on one iPhone or iPad. Plays offline.</p>
-                            <p class="meta">iPhone and iPad. Story pages 1–4, the Holiday Chalkboard chapter, Survival and Quick Fight are free; one Full Game purchase opens the rest.</p>
+                        </div>
+                        <div class="app-copy">
+                            <p>Punch, kick and block through a sketchbook, or challenge a friend to Quick Fight on the same device. Play offline, too.</p>
+                            <p class="meta">Story pages 1–4, Holiday Chalkboard, Survival and Quick Fight are free. Unlock the rest with one Full Game purchase. iPhone and iPad.</p>
                         </div>
                         <a href="https://apps.apple.com/us/app/stick-clash-sidequest-forge/id6819939450" target="_blank" rel="noopener" class="app-store-link" aria-label="Download Stick Clash on the App Store">
-                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy">
+                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="135" height="40" loading="lazy">
                         </a>
                     </li>
                     <li class="app-row" id="lumberjackjack">
-                        <img src="assets/web/icon-lumberjackjack.webp" alt="" width="88" height="88" loading="lazy">
-                        <div>
+                        <img src="assets/web/icon-lumberjackjack.webp" alt="" width="104" height="104" loading="lazy">
+                        <div class="app-name">
                             <h3>Lumberjack Jack</h3>
                             <p class="tagline">One-thumb action in the Painted Woods</p>
-                            <p class="desc">Clear gloom fluffies across 27 trail stops. One thumb moves Jack and he shoots automatically.</p>
-                            <p class="meta">iPhone and iPad. The first two places are free; a one-time Full Trail unlock opens the other seven.</p>
+                        </div>
+                        <div class="app-copy">
+                            <p>Guide Jack with one thumb as he clears gloom fluffies from 27 trail stops. He shoots automatically.</p>
+                            <p class="meta">The first two places are free. Unlock the other seven with one Full Trail purchase. iPhone and iPad.</p>
                         </div>
                         <a href="https://apps.apple.com/us/app/lumberjack-jack/id6819502172" target="_blank" rel="noopener" class="app-store-link" aria-label="Download Lumberjack Jack on the App Store">
-                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy">
+                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="135" height="40" loading="lazy">
                         </a>
                     </li>
                     <li class="app-row" id="pippoint">
-                        <img src="assets/web/icon-pippoint.webp" alt="" width="88" height="88" loading="lazy">
-                        <div>
+                        <img src="assets/web/icon-pippoint.webp" alt="" width="104" height="104" loading="lazy">
+                        <div class="app-name">
                             <h3>PipPoint</h3>
-                            <p class="tagline">A small companion for everyday tasks</p>
-                            <p class="desc">Ask Pip for a concrete first step, then build Pip’s trail as you finish things.</p>
-                            <p class="meta">iPhone, iPad and Apple Watch. Free; a one-time purchase adds five companions. No subscriptions.</p>
+                            <p class="tagline">A little help getting started</p>
+                        </div>
+                        <div class="app-copy">
+                            <p>Give Pip the compass fox a task and ask for one clear first step. Each task you finish adds to Pip’s trail.</p>
+                            <p class="meta">Pip is free. A one-time purchase adds five companions. iPhone, iPad and Apple Watch.</p>
                         </div>
                         <a href="https://apps.apple.com/us/app/pippoint-pip-the-compass-fox/id6818886355" target="_blank" rel="noopener" class="app-store-link" aria-label="Download PipPoint on the App Store">
-                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy">
+                            <img src="assets/app-store-badge.svg" alt="Download on the App Store" width="135" height="40" loading="lazy">
                         </a>
                     </li>
                 </ul>
@@ -168,21 +150,18 @@
 
         <section id="workshop" class="section">
             <div class="container">
-                <div class="section-intro">
-                    <h2>From the workshop</h2>
-                    <p>Things we design that aren’t apps: files you print at home and engineering explainers you can play with in a browser.</p>
-                </div>
+                <h2>From the workshop</h2>
                 <div class="workshop">
                     <div id="prints">
                         <h3>3D print files</h3>
-                        <p>Cat figurine kits you print at home, part by part in color. No AMS needed.</p>
+                        <p>Print our cat figurines at home, one color at a time. No automatic material system needed.</p>
                         <ul class="link-list">
                             <li><a href="https://cults3d.com/en/users/tslowery/3d-models" target="_blank" rel="noopener"><strong>Moonbeam and Sochi</strong><span>Two kawaii cat kits, €3.50 each on Cults3D</span></a></li>
                         </ul>
                     </div>
                     <div id="labs">
                         <h3>Engineering labs</h3>
-                        <p>Free interactive explainers from 20 years of aerospace engineering.</p>
+                        <p>Free, interactive lessons from 20 years in aerospace engineering.</p>
                         <ul class="link-list">
                             <li><a href="https://tslowery78.github.io/multibody-lab/" target="_blank" rel="noopener"><strong>Multibody Lab</strong><span>How many ways can a mechanism move? Grübler’s equation with live linkages.</span></a></li>
                             <li><a href="https://tslowery78.github.io/binary-lab/" target="_blank" rel="noopener"><strong>Binary Lab</strong><span>Bits, bytes and endianness, one slide at a time.</span></a></li>
@@ -197,27 +176,13 @@
 
         <section id="about" class="section">
             <div class="container about" id="team">
+                <h2>A family of four <span>and one robot.</span></h2>
                 <div>
-                    <h2>Built by a family of four and one robot</h2>
-                    <p>We make games and apps for our own family, then share the ones that hold up. Tom is an aerospace engineer with more than 20 years in the field. Heather and our two daughters come up with the ideas, shape the stories and playtest every build.</p>
-                    <p>Midas is our robot: an AI partner that takes the night shift, building, testing and preparing each release for Tom to review before anything ships.</p>
-                </div>
-                <div class="people">
-                    <div class="person">
-                        <span class="monogram" aria-hidden="true">TL</span>
-                        <div><h3>Tom Lowery</h3><p>Founder and builder</p></div>
-                    </div>
-                    <div class="person">
-                        <span class="monogram" aria-hidden="true">H</span>
-                        <div><h3>Heather</h3><p>Ideas and stories</p></div>
-                    </div>
-                    <div class="person">
-                        <span class="monogram pair" aria-hidden="true"><span>A</span><span>E</span></span>
-                        <div><h3>Our daughters</h3><p>Playtesters and idea makers</p></div>
-                    </div>
-                    <div class="person">
-                        <img src="assets/web/midas.webp" alt="" width="64" height="64">
-                        <div><h3>Midas</h3><p>The robot, on the night shift</p></div>
+                    <p>We make games and apps for our family in Houston, then share the ones we keep coming back to.</p>
+                    <p>Our founder, Tom Lowery, has spent more than 20 years in aerospace engineering. He builds the apps. Heather and our two daughters dream up ideas, shape the stories and playtest every build.</p>
+                    <div class="midas">
+                        <img src="assets/web/midas.webp" alt="" width="72" height="72" loading="lazy">
+                        <p><strong>Midas takes the night shift.</strong> Our AI partner builds, tests and prepares each release. Tom reviews it before anything ships.</p>
                     </div>
                 </div>
             </div>
@@ -228,7 +193,7 @@
                 <div class="band">
                     <div>
                         <h2>Stay in the loop</h2>
-                        <p>Occasional notes when an app gets a big update or a new one ships.</p>
+                        <p>Get an occasional email about new apps and major updates.</p>
                         <form action="https://formspree.io/f/xeokgypd" method="POST" class="notify-form">
                             <label for="launch-email">Email address</label>
                             <input type="email" id="launch-email" name="email" autocomplete="email" placeholder="you@example.com" required>
@@ -239,7 +204,7 @@
                     </div>
                     <div>
                         <h3>Questions or feedback?</h3>
-                        <p>Write to <a href="mailto:hello@sidequestforgestudio.com">hello@sidequestforgestudio.com</a>, or find answers in the <a href="help.html">Help Center</a>.</p>
+                        <p>Visit the <a href="help.html">Help Center</a> or email us at <a href="mailto:hello@sidequestforgestudio.com">hello@sidequestforgestudio.com</a>.</p>
                     </div>
                 </div>
             </div>
@@ -262,7 +227,7 @@
         </div>
     </footer>
 
-    <script src="theme.js?v=10"></script>
+    <script src="theme.js?v=11"></script>
     <script src="form-handler.js?v=3"></script>
 </body>
 </html>

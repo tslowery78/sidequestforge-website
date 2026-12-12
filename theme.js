@@ -1,65 +1,45 @@
+// Keep normal fragment navigation, browser history and CSS scroll offsets intact.
 document.addEventListener('DOMContentLoaded', () => {
-    // Keep the mobile menu's visible and announced state in sync.
-    const navMenu = document.querySelector('.nav-menu');
-    const navToggle = document.querySelector('.nav-toggle');
-    const mobileNav = window.matchMedia('(max-width: 960px)');
+    const menu = document.querySelector('.nav-menu');
+    const toggle = document.querySelector('.nav-toggle');
+    if (!menu || !toggle) return;
 
-    function setMenuOpen(open) {
-        if (!navMenu || !navToggle) return;
-        navMenu.classList.toggle('active', open);
-        navToggle.setAttribute('aria-expanded', String(open));
+    const mobile = window.matchMedia('(max-width: 960px)');
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    function setOpen(open) {
+        menu.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', String(open));
     }
 
-    if (navMenu && navToggle) {
-        navToggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            setMenuOpen(!navMenu.classList.contains('active'));
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
-                setMenuOpen(false);
-                navToggle.focus();
-            }
-        });
-
-        mobileNav.addEventListener('change', function() {
-            // Do not leave focus in a menu that becomes hidden on resize.
-            if (mobileNav.matches && navMenu.contains(document.activeElement)) {
-                navToggle.focus();
-            }
-            setMenuOpen(false);
-        });
-    }
-
-    document.addEventListener('click', function(e) {
-        if (navMenu && !navMenu.contains(e.target) && navToggle && !navToggle.contains(e.target)) {
-            setMenuOpen(false);
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            toggle.focus();
         }
     });
 
-    // Keep native fragment navigation and focus behavior for the skip link.
-    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            try {
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    if (navMenu && navMenu.contains(this) && navMenu.classList.contains('active')) {
-                        setMenuOpen(false);
-                        // Continue keyboard navigation from the selected section.
-                        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-                        target.focus({ preventScroll: true });
-                    }
-                    target.scrollIntoView({
-                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-                    });
-                }
-            } catch (error) {
-                // Fallback for cases where the href is just "#" or for other errors
-                console.warn('Could not scroll to anchor:', error);
-            }
-        });
+    document.addEventListener('focusin', event => {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener('click', event => {
+        if (toggle.contains(event.target)) return;
+        const link = event.target.closest('a[href^="#"]');
+        if (!menu.contains(event.target) || link) setOpen(false);
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        // Resume tabbing from the chosen app or section, including on mobile.
+        const target = document.getElementById(link.hash.slice(1));
+        if (target) {
+            if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+        }
+    });
+
+    mobile.addEventListener('change', () => {
+        if (mobile.matches && menu.contains(document.activeElement)) toggle.focus();
+        setOpen(false);
     });
 });

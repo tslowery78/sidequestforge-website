@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff8e9">
     <title>Help & Support - SideQuest Forge LLC</title>
     <meta name="description" content="Get help with PlateTag 66 and other SideQuest Forge apps. Find answers to common questions, contact support, and access helpful resources.">
     <link rel="preload" href="assets/fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=21">
+    <link rel="stylesheet" href="styles.css?v=22">
     <link rel="icon" href="assets/web/logo-mark.webp" type="image/webp">
-    </head>
+</head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="header">
         <nav class="nav" aria-label="Main">
             <div class="nav-container">
@@ -17,23 +19,23 @@
                     <img src="assets/web/logo-mark.webp" alt="" class="logo" width="38" height="38">
                     <span class="logo-text">SideQuest Forge</span>
                 </a>
-                <ul class="nav-menu" id="primary-menu">
-                    <li><a href="index.html#apps" class="nav-link">Apps</a></li>
-                    <li><a href="platetag66.html" class="nav-link">PlateTag66</a></li>
-                    <li><a href="index.html#workshop" class="nav-link">Print files &amp; labs</a></li>
-                    <li><a href="index.html#about" class="nav-link">About</a></li>
-                    <li><a href="help.html" class="nav-link active" aria-current="page">Help</a></li>
-                </ul>
                 <button type="button" class="nav-toggle" aria-label="Menu" aria-controls="primary-menu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
+                <ul class="nav-menu" id="primary-menu">
+                    <li><a href="index.html#apps" class="nav-link">Apps</a></li>
+                    <li><a href="platetag66.html" class="nav-link">PlateTag66</a></li>
+                    <li><a href="index.html#workshop" class="nav-link">Workshop</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="help.html" class="nav-link active" aria-current="page">Help</a></li>
+                </ul>
             </div>
         </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="legal-hero">
             <div class="container">
                 <div class="legal-content">
@@ -110,21 +112,18 @@
                         <h2>Contact Support</h2>
                         <div class="contact-grid">
                             <div class="contact-card">
-                                <div class="contact-icon">🛠️</div>
                                 <h3>Technical Support</h3>
                                 <p>Having technical issues or need help with the app?</p>
                                 <a href="mailto:support@sidequestforgestudio.com" class="contact-link">support@sidequestforgestudio.com</a>
                             </div>
                             
                             <div class="contact-card">
-                                <div class="contact-icon">💬</div>
                                 <h3>General Questions</h3>
                                 <p>Questions about our apps or company?</p>
                                 <a href="mailto:hello@sidequestforgestudio.com" class="contact-link">hello@sidequestforgestudio.com</a>
                             </div>
                             
                             <div class="contact-card">
-                                <div class="contact-icon">💼</div>
                                 <h3>Business Inquiries</h3>
                                 <p>Partnership or business opportunities?</p>
                                 <a href="mailto:business@sidequestforgestudio.com" class="contact-link">business@sidequestforgestudio.com</a>
@@ -161,15 +160,15 @@
                             <p>Found a bug or have a suggestion? We'd love to hear from you!</p>
                             <div class="issue-types">
                                 <div class="issue-type">
-                                    <h4>🐛 Bug Reports</h4>
+                                    <h4>Bug Reports</h4>
                                     <p>Email us with details about any issues you encounter</p>
                                 </div>
                                 <div class="issue-type">
-                                    <h4>💡 Feature Requests</h4>
+                                    <h4>Feature Requests</h4>
                                     <p>Share your ideas for new features or improvements</p>
                                 </div>
                                 <div class="issue-type">
-                                    <h4>📱 App Store Reviews</h4>
+                                    <h4>App Store Reviews</h4>
                                     <p>Leave a review on the App Store to help other families discover our apps</p>
                                 </div>
                             </div>
@@ -199,7 +198,7 @@
         </div>
     </footer>
 
-    <script src="theme.js"></script>
+    <script src="theme.js?v=11"></script>
     <script src="form-handler.js"></script>
 
 </body>

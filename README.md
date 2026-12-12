@@ -1,112 +1,33 @@
-# SideQuest Forge LLC Website
+# SideQuest Forge
 
-Official website for SideQuest Forge LLC - crafting adventures, one app at a time.
+[SideQuest Forge](https://sidequestforgestudio.com) is a family studio in Houston. This repository serves its static website through GitHub Pages. Publishing the main branch updates the public site. No package install or compilation is needed to serve it.
 
-## 🚗 About
+## Structure
 
-SideQuest Forge LLC creates engaging mobile experiences that bring families together and turn everyday moments into memorable adventures. We believe every journey should be an adventure, focusing on family connections, learning, and quality experiences.
+- `index.html` introduces the five apps, workshop, team and newsletter. Preserve existing fragment IDs when moving content so saved links keep working.
+- `platetag66.html` holds the full Free and Road Trip Pro comparison. Check it against the current listing before updating prices. The old subscription pricing in earlier documentation is obsolete.
+- `help.html`, `terms.html` and `privacy.html` use the same header and footer. Update navigation and versioned stylesheet and script references on all five pages together.
+- `styles.css` provides typography, layout, responsive art direction and reduced-motion behavior. The Route 66 illustration in `assets/web/drive.webp` places the car on the right to keep the headline readable. Gabarito is served from `assets/fonts`.
+- `theme.js` handles the navigation menu and keyboard focus. Native fragment links handle scrolling and history. `form-handler.js` submits newsletter requests to Formspree.
+- `lights/` and `kbzen/` are independent pages. Keep their routes, `CNAME`, `app-ads.txt` and existing redirects intact.
 
-## 🌐 Website
+## Preview and checks
 
-Visit our live website: [sidequestforgestudio.com](https://sidequestforgestudio.com)
+Serve this folder locally with `python3 -m http.server 8000 --bind 127.0.0.1`. Check the phone and desktop artwork crops and text contrast. The signup form on the preview uses the real endpoint. Use the offline test below for submissions.
 
-## 📱 Featured Apps
+Run from the repository root with Node, Python 3.10+, Python Playwright and Chrome installed.
 
-### PlateTag 66
-The ultimate license plate road trip game. Turn every road trip into an epic license plate hunting adventure with beautiful state murals, fascinating facts, and unforgettable family memories.
-
-**Key Features:**
-- License plate hunting across all 50 states
-- Beautiful state murals and educational content
-- Trip management and GPS integration
-- Achievement system and progress tracking
-- Offline-ready functionality
-- Family-friendly design
-
-**Pricing:**
-- Monthly: $1.99/month
-- Annual: $12.99/year  
-- Lifetime: $29.99 one-time
-
-**Platform:** iOS (App Store)
-**Status:** Available Now
-
-## 🛠️ Technical Details
-
-This website is built with:
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with Grid and Flexbox
-- **Vanilla JavaScript** - Interactive elements
-- **SVG Graphics** - Scalable vector assets
-- **Responsive Design** - Mobile-first approach
-
-## 📁 Project Structure
-
-```
-sidequestforge_studio_website/
-├── assets/
-│   ├── logo.svg                 # Company logo
-│   ├── platetag66_icon.png      # PlateTag 66 app icon
-│   ├── platetag66_hero.png      # PlateTag 66 hero image
-│   └── app-store-badge.svg      # App Store download badge
-├── index.html                   # Homepage
-├── platetag66.html             # PlateTag 66 landing page
-├── privacy.html                # Privacy Policy
-├── terms.html                  # Terms of Service
-├── styles.css                  # Main stylesheet
-└── README.md                   # This file
+```sh
+node --check theme.js
+node --check form-handler.js
+python3 tests/check_site.py
+git diff --check
 ```
 
-## 🚀 Local Development
+The browser test serves local files through request interception and simulates Formspree responses. It checks responsive layouts, local navigation and App Store destinations without contacting external services. The older manual guide and report describe a previous layout with a theme switch and beta forms.
 
-To run the website locally:
+## Contact
 
-1. Clone this repository
-2. Navigate to the project directory
-3. Start a local server:
-   ```bash
-   python3 -m http.server 8000
-   ```
-4. Open `http://localhost:8000` in your browser
-
-## 📱 Features
-
-- **Family-Focused Design** - Appeals to families and road trip enthusiasts
-- **Educational Content** - Learning integrated into entertainment
-- **Responsive Design** - Works on all devices
-- **Modern UI/UX** - Clean, professional design
-- **Fast Loading** - Optimized assets and code
-- **SEO Optimized** - Proper meta tags and structure
-- **Legal Compliance** - Privacy Policy and Terms of Service
-
-## 🎨 Design System
-
-- **Brand Colors:** 
-  - Primary Blue: #2E86AB
-  - Sunset Orange: #F24236
-  - Forest Green: #A23B72
-  - Warm Gray: #F8F9FA
-- **Typography:** Inter font family
-- **Layout:** CSS Grid and Flexbox
-- **Animations:** Smooth transitions and hover effects
-
-## 🎯 Target Audience
-
-- Families planning road trips
-- Educational app enthusiasts
-- Parents seeking screen-time alternatives
-- Travel and geography enthusiasts
-- App store customers
-
-## 📞 Contact
-
-- **General:** hello@sidequestforgestudio.com
-- **Support:** support@sidequestforgestudio.com
-
-## 📄 License
+[General inquiries](mailto:hello@sidequestforgestudio.com) · [Support](mailto:support@sidequestforgestudio.com)
 
 © 2024 SideQuest Forge LLC. All rights reserved.
-
----
-
-Built with ❤️ for families who love to explore 
