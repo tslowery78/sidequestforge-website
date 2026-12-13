@@ -130,16 +130,25 @@ def check_bumper(page):
     expect(dialog).to_be_visible()
     expect(dialog_video).to_be_visible()
     assert dialog_video.evaluate("el => el.currentSrc.endsWith('assets/web/studio-bumper.mp4')")
+    page.wait_for_function("""() => {
+        const v = document.querySelector('#studio-bumper-dialog video');
+        return v && !v.paused && !v.muted && v.error === null && v.readyState >= 2 && v.videoWidth > 0 && v.currentTime > 0;
+    }""", timeout=5000)
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
     expect(trigger).to_be_focused()
-    assert dialog_video.evaluate("el => el.paused")
+    assert dialog_video.evaluate("el => el.paused && el.currentTime === 0")
 
     trigger.click()
     expect(dialog).to_be_visible()
+    page.wait_for_function("""() => {
+        const v = document.querySelector('#studio-bumper-dialog video');
+        return v && !v.paused && !v.muted && v.error === null && v.currentTime > 0;
+    }""", timeout=5000)
     dialog.locator("[data-bumper-close]").click()
     expect(dialog).to_be_hidden()
     expect(trigger).to_be_focused()
+    assert dialog_video.evaluate("el => el.paused && el.currentTime === 0")
     print("Studio bumper hero dialog and About embed OK")
 
 
