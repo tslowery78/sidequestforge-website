@@ -43,6 +43,139 @@ document.addEventListener('DOMContentLoaded', () => {
         setOpen(false);
     });
 
+    if (window.__sqfIntroTimer) {
+        clearTimeout(window.__sqfIntroTimer);
+        window.__sqfIntroTimer = null;
+    }
+
+    const introSplash = document.getElementById('studio-intro-splash');
+    const introVideo = introSplash && introSplash.querySelector('video');
+    const introSound = introSplash && introSplash.querySelector('[data-intro-sound]');
+    const introSoundLabel = introSplash && introSplash.querySelector('[data-intro-sound-label]');
+    const introSkip = introSplash && introSplash.querySelector('[data-intro-skip]');
+    let finishIntroSplash = null;
+
+    if (document.documentElement.classList.contains('intro-pending')) {
+        const markIntroPlayed = () => {
+            try {
+                sessionStorage.setItem('sqfIntroPlayed', '1');
+            } catch (_) {}
+        };
+
+        if (!introSplash || !introVideo) {
+            markIntroPlayed();
+            document.documentElement.classList.remove('intro-pending', 'intro-leaving');
+        } else {
+            let dismissed = false;
+            let stallTimer = null;
+            let maxTimer = null;
+            let fadeTimer = null;
+
+            const cleanupIntro = () => {
+                const hadFocus = introSplash.contains(document.activeElement);
+                introVideo.pause();
+                try {
+                    introVideo.currentTime = 0;
+                } catch (_) {}
+                introSplash.hidden = true;
+                introSplash.setAttribute('aria-hidden', 'true');
+                document.documentElement.classList.remove('intro-pending', 'intro-leaving');
+                if (hadFocus) {
+                    const main = document.getElementById('main-content');
+                    if (main) main.focus({ preventScroll: true });
+                }
+            };
+
+            const onIntroKeydown = event => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    finishIntroSplash(true);
+                }
+            };
+
+            finishIntroSplash = (immediate = false) => {
+                if (dismissed) {
+                    if (immediate && fadeTimer) {
+                        clearTimeout(fadeTimer);
+                        fadeTimer = null;
+                        cleanupIntro();
+                    }
+                    return;
+                }
+                dismissed = true;
+                clearTimeout(stallTimer);
+                clearTimeout(maxTimer);
+                document.removeEventListener('keydown', onIntroKeydown);
+                markIntroPlayed();
+                if (immediate) {
+                    cleanupIntro();
+                } else {
+                    document.documentElement.classList.add('intro-leaving');
+                    fadeTimer = setTimeout(() => {
+                        fadeTimer = null;
+                        cleanupIntro();
+                    }, 580);
+                }
+            };
+
+            const updateSoundButton = () => {
+                if (!introSound) return;
+                const unmuted = !introVideo.muted;
+                introSound.setAttribute('aria-pressed', String(unmuted));
+                introSound.setAttribute('aria-label', unmuted ? 'Mute studio intro' : 'Unmute studio intro');
+                if (introSoundLabel) introSoundLabel.textContent = unmuted ? 'Mute' : 'Sound';
+            };
+
+            introSplash.hidden = false;
+            introSplash.setAttribute('aria-hidden', 'false');
+            introVideo.muted = true;
+            introVideo.defaultMuted = true;
+            introVideo.playsInline = true;
+            introVideo.preload = 'auto';
+            updateSoundButton();
+
+            introVideo.addEventListener('timeupdate', () => {
+                if (introVideo.currentTime > 0.05) clearTimeout(stallTimer);
+            });
+            introVideo.addEventListener('ended', () => finishIntroSplash(false));
+            introVideo.addEventListener('error', () => finishIntroSplash(true));
+            const introSource = introVideo.querySelector('source');
+            if (introSource) introSource.addEventListener('error', () => finishIntroSplash(true));
+
+            if (introSound) {
+                introSound.addEventListener('click', () => {
+                    introVideo.muted = !introVideo.muted;
+                    updateSoundButton();
+                    if (introVideo.paused && !dismissed) {
+                        const p = introVideo.play();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    }
+                });
+            }
+
+            if (introSkip) {
+                introSkip.addEventListener('click', () => finishIntroSplash(true));
+            }
+
+            document.addEventListener('keydown', onIntroKeydown);
+
+            stallTimer = setTimeout(() => {
+                if (!dismissed && (introVideo.paused || introVideo.currentTime <= 0.05)) {
+                    finishIntroSplash(true);
+                }
+            }, 3500);
+            maxTimer = setTimeout(() => finishIntroSplash(false), 14000);
+
+            try {
+                introVideo.currentTime = 0;
+            } catch (_) {}
+            const introPlay = introVideo.play();
+            if (introPlay && typeof introPlay.catch === 'function') {
+                introPlay.catch(() => finishIntroSplash(true));
+            }
+        }
+    }
+
     const bumperDialog = document.getElementById('studio-bumper-dialog');
     const bumperOpen = document.querySelector('[data-bumper-open]');
     const bumperClose = bumperDialog && bumperDialog.querySelector('[data-bumper-close]');
@@ -72,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         bumperOpen.addEventListener('click', () => {
+            if (finishIntroSplash) finishIntroSplash(true);
             if (inlineBumper && !inlineBumper.paused) inlineBumper.pause();
             if (typeof bumperDialog.showModal === 'function') {
                 if (!bumperDialog.open) bumperDialog.showModal();

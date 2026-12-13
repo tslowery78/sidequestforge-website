@@ -115,6 +115,7 @@ def check_signup(page):
 def check_bumper(page):
     page.set_viewport_size({"width": 1440, "height": 900})
     page.goto(ORIGIN)
+    expect(page.locator("#studio-intro-splash")).to_be_hidden()
     inline_video = page.locator("#about .studio-bumper video")
     expect(inline_video).to_be_visible()
     expect(inline_video).to_have_attribute("poster", "assets/web/bumper-poster.webp")
@@ -152,6 +153,105 @@ def check_bumper(page):
     print("Studio bumper hero dialog and About embed OK")
 
 
+def check_intro_splash(browser, serve, errors):
+    def new_page(width, height):
+        ctx = browser.new_context(
+            viewport={"width": width, "height": height},
+            reduced_motion="no-preference",
+            service_workers="block",
+        )
+        page = ctx.new_page()
+        page.route("**/*", serve)
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        return ctx, page
+
+    # 1. First visit: muted autoplay, sound toggle, natural end fade-out, no replay on reload.
+    ctx, page = new_page(1440, 900)
+    try:
+        page.goto(ORIGIN)
+        splash = page.locator("#studio-intro-splash")
+        video = splash.locator("video")
+        sound = splash.locator("[data-intro-sound]")
+        expect(splash).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.wait_for_function("""() => {
+            const v = document.querySelector('#studio-intro-splash video');
+            return v && !v.paused && v.muted && v.error === null && v.readyState >= 2 && v.videoWidth > 0 && v.currentTime > 0;
+        }""", timeout=5000)
+
+        sound.click()
+        expect(sound).to_have_attribute("aria-pressed", "true")
+        assert video.evaluate("el => !el.muted")
+        sound.click()
+        expect(sound).to_have_attribute("aria-pressed", "false")
+        assert video.evaluate("el => el.muted")
+
+        page.evaluate("""() => {
+            window.__introEnded = false;
+            const v = document.querySelector('#studio-intro-splash video');
+            if (v.ended) { window.__introEnded = true; return; }
+            v.addEventListener('ended', () => { window.__introEnded = true; }, { once: true });
+        }""")
+        page.wait_for_function("() => window.__introEnded === true", timeout=12000)
+        expect(splash).to_be_hidden(timeout=2000)
+        assert page.evaluate("!document.documentElement.classList.contains('intro-pending')")
+        assert page.evaluate("sessionStorage.getItem('sqfIntroPlayed') === '1'")
+        expect(page.locator("h1.hero-title")).to_be_visible()
+
+        page.reload()
+        expect(splash).to_be_hidden()
+        expect(page.locator("h1.hero-title")).to_be_visible()
+    finally:
+        ctx.close()
+
+    # 2. Mobile 390px: splash layout and Skip button.
+    ctx, page = new_page(390, 844)
+    try:
+        page.goto(ORIGIN)
+        splash = page.locator("#studio-intro-splash")
+        video = splash.locator("video")
+        skip = splash.locator("[data-intro-skip]")
+        expect(splash).to_be_visible()
+        expect(skip).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.wait_for_function("""() => {
+            const v = document.querySelector('#studio-intro-splash video');
+            return v && !v.paused && v.muted && v.error === null && v.currentTime > 0;
+        }""", timeout=5000)
+        skip.click()
+        expect(splash).to_be_hidden()
+        assert video.evaluate("el => el.paused && el.currentTime === 0")
+        assert page.evaluate("sessionStorage.getItem('sqfIntroPlayed') === '1'")
+    finally:
+        ctx.close()
+
+    # 3. Deep link with fragment bypasses splash.
+    ctx, page = new_page(1440, 900)
+    try:
+        page.goto(ORIGIN + "#apps")
+        expect(page.locator("#studio-intro-splash")).to_be_hidden()
+        expect(page.locator("#apps")).to_be_visible()
+    finally:
+        ctx.close()
+
+    # 4. Autoplay blocked (e.g., iOS Low Power Mode) dismisses cleanly without trapping user.
+    ctx, page = new_page(390, 844)
+    try:
+        page.add_init_script("""
+            HTMLMediaElement.prototype.play = function () {
+                return Promise.reject(new DOMException('Autoplay blocked', 'NotAllowedError'));
+            };
+        """)
+        page.goto(ORIGIN)
+        expect(page.locator("#studio-intro-splash")).to_be_hidden(timeout=3000)
+        assert page.evaluate("!document.documentElement.classList.contains('intro-pending')")
+        expect(page.locator("h1.hero-title")).to_be_visible()
+    finally:
+        ctx.close()
+
+    print("Intro splash autoplay, sound toggle, fade-out, skip, hash bypass and blocked fallback OK")
+
+
 def run():
     errors = []
 
@@ -175,6 +275,7 @@ def run():
             check_navigation(page)
             check_signup(page)
             check_bumper(page)
+            check_intro_splash(browser, serve, errors)
             assert not errors, errors
         finally:
             browser.close()
