@@ -42,4 +42,64 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mobile.matches && menu.contains(document.activeElement)) toggle.focus();
         setOpen(false);
     });
+
+    const bumperDialog = document.getElementById('studio-bumper-dialog');
+    const bumperOpen = document.querySelector('[data-bumper-open]');
+    const bumperClose = bumperDialog && bumperDialog.querySelector('[data-bumper-close]');
+    const bumperVideo = bumperDialog && bumperDialog.querySelector('video');
+    const inlineBumper = document.querySelector('.studio-bumper video');
+
+    if (bumperDialog && bumperOpen && bumperVideo) {
+        const stopDialogVideo = () => {
+            bumperVideo.pause();
+            try {
+                bumperVideo.currentTime = 0;
+            } catch (_) {}
+        };
+
+        const closeDialog = () => {
+            stopDialogVideo();
+            if (typeof bumperDialog.close === 'function') {
+                if (bumperDialog.open) bumperDialog.close();
+            } else {
+                bumperDialog.removeAttribute('open');
+                bumperOpen.focus();
+            }
+        };
+
+        bumperVideo.addEventListener('play', () => {
+            if (!bumperDialog.open) stopDialogVideo();
+        });
+
+        bumperOpen.addEventListener('click', () => {
+            if (inlineBumper && !inlineBumper.paused) inlineBumper.pause();
+            if (typeof bumperDialog.showModal === 'function') {
+                if (!bumperDialog.open) bumperDialog.showModal();
+            } else {
+                bumperDialog.setAttribute('open', '');
+            }
+            try {
+                bumperVideo.currentTime = 0;
+            } catch (_) {}
+            const playPromise = bumperVideo.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+            }
+        });
+
+        if (bumperClose) {
+            bumperClose.addEventListener('click', closeDialog);
+        }
+
+        bumperDialog.addEventListener('click', event => {
+            if (event.target === bumperDialog) closeDialog();
+        });
+
+        bumperDialog.addEventListener('cancel', stopDialogVideo);
+
+        bumperDialog.addEventListener('close', () => {
+            stopDialogVideo();
+            bumperOpen.focus();
+        });
+    }
 });

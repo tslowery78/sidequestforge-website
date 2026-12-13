@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://sidequestforgestudio.com/assets/web/logo-mark.webp">
     <link rel="preload" href="assets/fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/web/drive.webp" as="image" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -44,12 +44,20 @@
             <div class="container">
                 <h1 class="hero-title">Family time, <span>well played.</span></h1>
                 <p class="hero-lede">Games and apps for road trips and rainy days, made by our family in Houston, Texas.</p>
-                <a href="#apps" class="btn btn-primary">
-                    Explore our apps
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3v17m-7-7 7 7 7-7"/>
-                    </svg>
-                </a>
+                <div class="hero-actions">
+                    <a href="#apps" class="btn btn-primary">
+                        Explore our apps
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v17m-7-7 7 7 7-7"/>
+                        </svg>
+                    </a>
+                    <button type="button" class="btn btn-hero-ghost" data-bumper-open aria-haspopup="dialog" aria-controls="studio-bumper-dialog">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M7 5.2v13.6L18.6 12 7 5.2z"/>
+                        </svg>
+                        Watch intro
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -176,7 +184,14 @@
 
         <section id="about" class="section">
             <div class="container about" id="team">
-                <h2>A family of four <span>and one robot.</span></h2>
+                <div class="about-lead">
+                    <h2>A family of four <span>and one robot.</span></h2>
+                    <figure class="studio-bumper">
+                        <video controls playsinline preload="metadata" poster="assets/web/bumper-poster.webp" width="1280" height="720" aria-label="SideQuest Forge 5-second studio intro video">
+                            <source src="assets/web/studio-bumper.mp4" type="video/mp4">
+                        </video>
+                    </figure>
+                </div>
                 <div>
                     <p>We make games and apps for our family in Houston, then share the ones we keep coming back to.</p>
                     <p>Our founder, Tom Lowery, has spent more than 20 years in aerospace engineering. He builds the apps. Heather and our two daughters dream up ideas, shape the stories and playtest every build.</p>
@@ -227,7 +242,21 @@
         </div>
     </footer>
 
-    <script src="theme.js?v=11"></script>
+    <dialog class="bumper-dialog" id="studio-bumper-dialog" aria-labelledby="bumper-dialog-title">
+        <div class="bumper-dialog-bar">
+            <h2 id="bumper-dialog-title">SideQuest Forge</h2>
+            <button type="button" class="bumper-close" data-bumper-close aria-label="Close studio intro">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+            </button>
+        </div>
+        <video controls playsinline preload="none" poster="assets/web/bumper-poster.webp" width="1280" height="720" aria-label="SideQuest Forge 5-second studio intro video">
+            <source src="assets/web/studio-bumper.mp4" type="video/mp4">
+        </video>
+    </dialog>
+
+    <script src="theme.js?v=12"></script>
     <script src="form-handler.js?v=3"></script>
 </body>
 </html>

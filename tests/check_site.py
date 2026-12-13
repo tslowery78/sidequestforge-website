@@ -112,6 +112,37 @@ def check_signup(page):
     print("Signup validation, simulated failure, retry and success OK")
 
 
+def check_bumper(page):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(ORIGIN)
+    inline_video = page.locator("#about .studio-bumper video")
+    expect(inline_video).to_be_visible()
+    expect(inline_video).to_have_attribute("poster", "assets/web/bumper-poster.webp")
+    expect(inline_video.locator("source")).to_have_attribute("src", "assets/web/studio-bumper.mp4")
+
+    trigger = page.locator("[data-bumper-open]")
+    dialog = page.locator("#studio-bumper-dialog")
+    dialog_video = dialog.locator("video")
+    expect(trigger).to_be_visible()
+    expect(dialog).to_be_hidden()
+
+    trigger.click()
+    expect(dialog).to_be_visible()
+    expect(dialog_video).to_be_visible()
+    assert dialog_video.evaluate("el => el.currentSrc.endsWith('assets/web/studio-bumper.mp4')")
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    expect(trigger).to_be_focused()
+    assert dialog_video.evaluate("el => el.paused")
+
+    trigger.click()
+    expect(dialog).to_be_visible()
+    dialog.locator("[data-bumper-close]").click()
+    expect(dialog).to_be_hidden()
+    expect(trigger).to_be_focused()
+    print("Studio bumper hero dialog and About embed OK")
+
+
 def run():
     errors = []
 
@@ -134,6 +165,7 @@ def run():
             check_pages(page)
             check_navigation(page)
             check_signup(page)
+            check_bumper(page)
             assert not errors, errors
         finally:
             browser.close()
